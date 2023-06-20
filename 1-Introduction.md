@@ -1,24 +1,24 @@
 ## Background and Motivation
 
-1. What is Jsonic
+1. What is Jsonic  
     Jsonic is protocol & blockchain for b2b
-    Bring real-world transactions on a blockchain through a mechanism of rewards and setup a transparent b2b protocol for transactions and contracts.
-2. Jsonic Virtual Machine
-    It is a virtual machine that executes & verifies contracts and transactions on behalf of DAOs
-3. Proof of Transaction
-    It has a POT
-    Every real world transaction converts to a token
-4. DAO
-    It connects DAOs
-    Every DAO has a token
-5. Main-chain
-    It has a main chain
-    Main chain has a token
-    Every DAO is side chain has a token
-6. **Tokenonimics**
-    **Token is derived via the DAO ranking method (DRM) - which is similar to PageRank but for b2b**
-7. Examples
-    Eg of how Jsonic can be useful
+    Bring real-world transactions on a blockchain through a mechanism of rewards and setup a transparent b2b protocol for transactions and contracts.  
+2. Jsonic Virtual Machine  
+    It is a virtual machine that executes & verifies contracts and transactions on behalf of DAOs  
+3. Proof of Transaction. 
+    It has a POT  
+    Every real world transaction converts to a token  
+4. DAO. 
+    It connects DAOs  
+    Every DAO has a token  
+5. Main-chain  
+    It has a main chain  
+    Main chain has a token  
+    Every DAO is side chain has a token  
+6. **Tokenonimics**  
+    **Token is derived via the DAO ranking method (DRM) - which is similar to PageRank but for b2b**  
+7. Examples  
+    Eg of how Jsonic can be useful  
 
 Jsonic is a Blockchain based solution for achieving financial inclusion amongst businesses. Traditional systems have posed barriers, including inefficiencies, high costs, and security vulnerabilities, hindering seamless and efficient business-to-business (B2B) transactions. As businesses become more interconnected, there is a growing need for a scalable platform that can handle complex B2B transactions.
 
