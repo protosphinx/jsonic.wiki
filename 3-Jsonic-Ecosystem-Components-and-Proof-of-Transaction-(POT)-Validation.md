@@ -1,5 +1,7 @@
 
-![[media/Jsonic-ecosystem-components-and-proof-of-transaction-(pot)-validation.png]]
+![jsonic-ecosystem-components-and-proof-of-transaction-(pot)-validation](https://github.com/protosphinx/jsonic/assets/1670383/90b04d55-99d8-400d-8a9b-1a4385314d56)
+
+
 [Source](https://excalidraw.com/#json=0c9SNBdkk_IOVykNjQL0U,c73LPoR0m8RcsaFOzZS65w)
 
 
