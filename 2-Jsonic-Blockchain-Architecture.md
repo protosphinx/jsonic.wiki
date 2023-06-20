@@ -1,8 +1,5 @@
 
-[[media/Jsonic-blockchain-architecture-overview-of-Jsonic-components.png]]
-
-
-
+![jsonic-blockchain-architecture-overview-of-jsonic-components](https://github.com/protosphinx/jsonic/assets/133899485/a7f057b2-c3f0-430a-af95-f0f75a247802)
 [Source](https://excalidraw.com/#json=psPlO7X-BKZgDidcP7wDN,ILRgG96IxHfiuFEtBrzuKg)
 
 ## Overview of Jsonic Components
