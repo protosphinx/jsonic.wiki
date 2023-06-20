@@ -43,6 +43,7 @@ $$\begin{bmatrix}
      1/3 & 1/3 & 1/3 &0& 1/3 \\
     0&0& 1/3 & 1/3 &0\\
     \end{bmatrix}$$
+
 In the following a method to predict the business ranks of a given DAO X, using information gathered from the linkage structure of the network graph G, and the profile information of other DAOs in X’s network is described.
 
 The process can be understood as rank vector propagation through the graph G. The rank vector of a node is calculated using the rank vectors of the neighboring nodes, which in turn are calculated using the rank vectors of their neighbors. The following provides a mathematical realization of the procedure equivalent to the explanation described above, but provides a more direct and concise characterization of the procedure.
