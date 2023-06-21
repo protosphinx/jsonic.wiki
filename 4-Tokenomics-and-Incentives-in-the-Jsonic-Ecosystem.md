@@ -52,7 +52,7 @@ For each node $j$, we define a rank vector $x^j$ consisting of probabilities ($x
 
 Hence,
 
-$$x^j_k = \sum_{i{\varepsilon}NBD(j)} x^j_k/|Nbd(j)| \tag*{...(1)}$$
+$$x^j_k = \sum_{i{\varepsilon}NBD(j)}\frac{x^j_k}{|Nbd(j)|}\tag*{...(1)}$$
 
 $Nbd(X)$ is a set of DAOs that are linked to DAO $X$ in the network. In terms of graph theory, $Nbd(X)$ is a collection of nodes, each of which has an arc connecting to node $X$. $|Nbd(X)|$ is the number of arcs going out from the node $X$ i.e. number of elements in the set $Nbd(X)$. Thus, $|Nbd(X)|$ corresponds to the degree of the group $X$ and may also be written as $deg(X)$.
 
