@@ -8,7 +8,7 @@ Jsonic is designed to deliver a scalable, efficient, and secure solution for var
 
 On Jsonic, businesses assume pseudonymous identity and record their business transactions on-chain within the network. Pseudonymous identity allows companies to make their business activities public without disclosing their real identity. This serves as a mechanism to publicly validate business transactions in a pseudonymous manner. This allows a company to gain benefits in ways similar to public listing on a stock exchange.
 
-### Definitions and Abbreviations
+## Definitions and Abbreviations
 
 **JVM**: JVM, which stands for Jsonic Virtual Machine, is an active instance of the Jsonic application running on each user device. The JVM acts as a virtual environment where smart contracts are executed, data is processed, and calculations take place.
 
@@ -62,7 +62,7 @@ A block takes as input, the output balances from the previous block, adjusts the
 
 In the architecture diagram above, the Jsonic main-chain is depicted in the middle, connecting to individual DAO side-chains above and below. This visual representation highlights the hierarchical structure of the Jsonic blockchain, with the main-chain acting as the central point for data exchange and aggregation among DAO side-chains.
 
-### Side-chains for DAO Ledger, Balance Sheet and P/L
+## Side-chains for DAO Ledger, Balance Sheet and P/L
 
 Side-chains play a crucial role in the Jsonic blockchain architecture by providing dedicated and isolated environments for each DAO to maintain their balance sheets and conduct transactions. These side-chains operate independently, enabling each DAO to manage its financial records and execute smart contracts without impacting the performance of the main-chain. The side-chain structure ensures scalability and prevents network congestion caused by the increasing number of transactions and smart contracts among DAOs.
 

@@ -25,7 +25,7 @@ Side-chains are owned by DAOs and each DAO has its own side-chain. A DAO logs it
 
 Transactions under each block of side-chain are converted into a Merkle tree and the Merkle root is kept on-chain under the block header. The balance sheet of the DAO is also maintained on each block. The balance sheet for the current block is calculated by making adjustments in the previous block’s balances, based on the transactions in the current block. The balance sheet’s state is also hashed and the hash is kept on-chain under block header.
 
-### Side-chain Block Structure
+## Side-chain Block Structure
 
 Following information is part a side-chain block:
 
@@ -72,7 +72,7 @@ At the time of Solstice, hashes of the latest block from all side-chains are con
 
 Additionally, at Solstice, the transactions recorded by a DAO (let's say D) are converted into a weighted graph where vertices would be the DAO D and all DAOs with whom the DAO transacted since last Solstice. If the DAO transaction with another DAO D1 and the total value of the transactions among them is X1, then the weight of the edge between D and D1 would be X1. The graph is stored on an IPFS and shared among all nodes in the network. Being on an IPFS, the distributed graph can be read by any node in the network and the JVM running at the node can run the DAO valuation method (explained in section 4.2) with the graph. This way any random node can be chosen to run the DAO valuation method and to evaluate the total amount of token to be minted, and the amount of token to be rewarded to each DAO. Information of the newly minted token is stored under the main-chain block to keep history of the token minting.
 
-### Main-chain Block Structure
+## Main-chain Block Structure
 
 Following information is part a main-chain block:
 

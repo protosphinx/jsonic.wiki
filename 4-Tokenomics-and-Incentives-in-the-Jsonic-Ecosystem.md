@@ -92,7 +92,7 @@ $$(AM+1)y=pd-Ax^k\tag*{...(3.1)}$$
 
 A Gaussian Reduction algorithm can be used to solve 3.1 efficiently. We call the solution S. The solution S is coupled with the actual rank data, i.e. from the profiles where the rank values are known for sure and need not be predicted. The known data about a particular rank vector component can be represented in the form of a vector vk, having N components, one for each DAO.
 
-## Graph Theoretic Method
+## Method for evaluating Relevance Score
 
 #TODO-revise-text Graph Theoretic Method for Evaluating Relevance Score of a given Transaction with a given DAO by Evaluating Probability of the Transaction to Be Performed by Said DAO
 
