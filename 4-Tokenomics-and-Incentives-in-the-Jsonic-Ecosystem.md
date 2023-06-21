@@ -8,9 +8,9 @@ In the Jsonic ecosystem, each DAO has its native token, which serves as a medium
 ## DAO Valuation Method
 This is a crucial component of the Jsonic ecosystem. It’s based on the proprietary DAO business ranking method.
 
-The present approach to determining business ranks of DAOs looks at the structure of inter-connectivity among members in the Jsonic network. The structure of interconnectivity can be stored on a database in the form of a matrix, where element $[i, j]$, i.e. element in the i<sup>th</sup> row and j<sup>th</sup> column of the matrix, in the matrix indicates the presence of a connection between DAO $j$ and DAO $i$.
+The present approach to determining business ranks of DAOs looks at the structure of inter-connectivity among members in the Jsonic network. The structure of inter-connectivity can be stored on a database in the form of a matrix, where element $[i, j]$, i.e. element in the i<sup>th</sup> row and j<sup>th</sup> column of the matrix, in the matrix indicates the presence of a connection between DAO $j$ and DAO $i$.
 
-An example of a connectivity matrix used to describe the interconnectivity among DAOs in the Jsonic network is as follows. For illustrative purposes, suppose the universe of the Jsonic network consists of only five DAOs namely D1, D2, D3, D4, and D5. Following are the linkages among the DAOs, where a linkage between two DAOs means there’s at least one transaction recorded between the two DAOs.
+An example of a connectivity matrix used to describe the inter-connectivity among DAOs in the Jsonic network is as follows. For illustrative purposes, suppose the universe of the Jsonic network consists of only five DAOs namely D1, D2, D3, D4, and D5. Following are the linkages among the DAOs, where a linkage between two DAOs means there’s at least one transaction recorded between the two DAOs.
 
 D1 has a linkage to D2, D3, and D4.
 
@@ -48,9 +48,12 @@ In the following a method to predict the business ranks of a given DAO X, using 
 
 The process can be understood as rank vector propagation through the graph G. The rank vector of a node is calculated using the rank vectors of the neighboring nodes, which in turn are calculated using the rank vectors of their neighbors. The following provides a mathematical realization of the procedure equivalent to the explanation described above, but provides a more direct and concise characterization of the procedure.
 
-For each node $j$, we define a rank vector $x^j$ consisting of probabilities ($x^j_1$, $x^j_2$, $x^j_3$,…, $x^j_n$) where summation over the subscript yields 1. Since the value of a component of a rank vector $x^1$, of a particular node, say node1, depends upon its neighbor in the graph, say node2, we define another score associated with all the nodes which determines how much they contribute to their neighboring nodes. This score is associated with the node $j$ is called the contribution statistic $x^j$. This statistic represents a measure of how much a particular neighbor of node $j$ contributes to the value of each $x_k^j$. We define $x_k^j$ as the weighted average of all $x^i_k$ of neighboring nodes $i$.
+For each node $j$, we define a rank vector $x^j$ consisting of probabilities ($x^j_1$, $x^j_2$, $x^j_3$,…, $x^j_n$) where summation over the subscript yields 1. Since the value of a component of a rank vector $x^1$, of a particular node, say node 1, depends upon its neighbor in the graph, say node 2, we define another score associated with all the nodes which determines how much they contribute to their neighboring nodes. This score is associated with the node $j$ is called the contribution statistic $x^j$. This statistic represents a measure of how much a particular neighbor of node $j$ contributes to the value of each $x_k^j$. We define $x_k^j$ as the weighted average of all $x^i_k$ of neighboring nodes $i$.
+
 Hence,
-$$x^j_k = \sum_{i∈NBD(j)} x^j_k/|Nbd(j)| \tag*{...(1)}$$
+
+$$x^j_k = \sum_{i{\varepsilon}NBD(j)} x^j_k/|Nbd(j)| \tag*{...(1)}$$
+
 $Nbd(X)$ is a set of DAOs that are linked to DAO $X$ in the network. In terms of graph theory, $Nbd(X)$ is a collection of nodes, each of which has an arc connecting to node $X$. $|Nbd(X)|$ is the number of arcs going out from the node $X$ i.e. number of elements in the set $Nbd(X)$. Thus, $|Nbd(X)|$ corresponds to the degree of the group $X$ and may also be written as $deg(X)$.
 
 The _contribution statistic_ $y^i_k$ of the node $i$ depends recursively on the rank vector components $x^i_k$ of all its neighbors. The contribution statistic seeks to normalize the probability distribution and match it to a preset value $P$.
@@ -63,30 +66,33 @@ $$x_i = x^u_i + x^k_i$$
 
 Therefore, from the above equation (1):
 
-#TODO-write-formula
+$$x_i^u = \frac{1}{deg(i)} \sum_{j\epsilon{Nbd}(i)}^{}y_{j}$$
 
-#TODO-write-formula
+$$x_i^u = \sum_{j=1}^{n}M_{ij}.y_{j}$$
 
 In Vector form this is equivalent to
 
 $$x^u = My \tag*{...(2)}$$
+
 The contribution statistic seeks to normalize the distribution of the particular rank value according to a predetermined distribution p. Therefore,
 
-#TODO-write-formula
+$$y_i + \sum_{j=1}^{n}A_{ij}.x_{j} = pd_{i}$$
 
 Where $d_i$ represents the number of linkages connected to node $i$. Which is equivalent to:
 
-#TODO-write-formula
+$$y_i + \sum_{j=1}^{n}A_{ij}.x_{j}^{u} + \sum_{j=1}^{n}A_{ij}.x_{j}^{k}  = pd_{i}$$
 
 In Vector form this is equivalent to:
+
 $$y + Ax^u + Ax^k = pd$$
 
 Therefore using (2):
 
-#TODO-write-formula …(3.1)
+$$(AM+1)y=pd-Ax^k\tag*{...(3.1)}$$
 
 A Gaussian Reduction algorithm can be used to solve 3.1 efficiently. We call the solution S. The solution S is coupled with the actual rank data, i.e. from the profiles where the rank values are known for sure and need not be predicted. The known data about a particular rank vector component can be represented in the form of a vector vk, having N components, one for each DAO.
 
+## Graph Theoretic Method
 
 #TODO-revise-text Graph Theoretic Method for Evaluating Relevance Score of a given Transaction with a given DAO by Evaluating Probability of the Transaction to Be Performed by Said DAO
 
@@ -108,30 +114,32 @@ The said probability can be influenced by the following factors:
 
     Step 2.1. Prepare a list of DAOs who transacted on invoice $A$ and call it $L_A$.
 
-    Step 2.2. For each DAO $x∈ L_A$, from the relationship network graph G, find the Shortest distance between $x$ and $X$, call it $d_x$.
+    Step 2.2. For each DAO $x{\varepsilon} L_A$, from the relationship network graph G, find the Shortest distance between $x$ and $X$, call it $d_x$.
 
-    Step 2.3. For each DAO $x∈ L_A$, from the relationship network graph G, find the shortest path between $x$ and $X$, let its length be denoted by $λ$. Let $M$ denote the Adjacency-matrix of graph G.
-    Compute $M_λ$ and let $n_λ$ denote its $(i,j)$<sup>th</sup> entry, where $x$ is the i<sup>th</sup> node and $X$ is the j<sup>th</sup> node in the Adjacency matrix M. Here $n$ denotes the number of paths of length $λ$.
+    Step 2.3. For each DAO $x{\varepsilon} L_A$, from the relationship network graph G, find the shortest path between $x$ and $X$, let its length be denoted by ${\lambda}$. Let $M$ denote the Adjacency-matrix of graph G.
+    Compute $M_{\lambda}$ and let $n_{\lambda}$ denote its $(i,j)$<sup>th</sup> entry, where $x$ is the i<sup>th</sup> node and $X$ is the j<sup>th</sup> node in the Adjacency matrix M. Here $n$ denotes the number of paths of length ${\lambda}$.
 
-Similarly, find $n_{λ+1}$ and $n_{λ+2}$ from $M_{λ+1}$ and $M_{λ+2}$.
+Similarly, find $n_{{\lambda}+1}$ and $n_{{\lambda}+2}$ from $M_{{\lambda}+1}$ and $M_{{\lambda}+2}$.
+
 Compute:
-#TODO-write-formula
+
+$$S_x=\frac{1}{\lambda}\left[\sum^2_{k=0}\frac{1}{\lambda+k}*n_{\lambda+k}\right]$$
 
 Here $S_x$ is a metric denoting the strength of the linkage between $x$ and $X$.
 
 
 Step 3. From the Invoice-database calculate
-$P_{BA}\ = Number\ of\ invoices\ for\ item\ A\ after\ invoices\ for\ item\ B\ / Number\ of\ invoices\ for\ item\ B$
 
-Step 4. For each DAO x∈LA, find
+$$P_{BA}\ = \frac{Number\ of\ invoices\ for\ item\ A\ after\ invoices\ for\ item\ B} {Number\ of\ invoices\ for\ item\ B}$$
 
-$P_{x,X} = Number\ of\ invoices\ between\ x\ and\ X / Number\ of\ total\ invoices\ by\ x\ or\ X$
+Step 4. For each DAO $x{\varepsilon}L_A$, find
 
+$$P_{x,X} = \frac{Number\ of\ invoices\ between\ x\ and\ X} {Number\ of\ total\ invoices\ by\ x\ or\ X}$$
 
 The desired **relevance score**:
 
-  #TODO-write-formula
+$$R_{XA}=\frac{1}{|L_A|}\left[\sum_{x{\epsilon}L_{A}}P_{xX}*\omega(d_x,S_x)\right]*P_{BA}$$
 
-Where $ω(d_x, S_x)$ is a weight function depending on distance of $x$ from $X$, and strength of linkage between $x$ and $X$.
+Where ${\omega}(d_x, S_x)$ is a weight function depending on distance of $x$ from $X$, and strength of linkage between $x$ and $X$.
 
-$$Token\ value\  allocated\  at\  Solstice\ = Relevance\ Score\ X\ Value\ of\ Invoices\ in\ the\ block$$
+$$Token\ value\ allocated\ at\ Solstice= Relevance\ Score\ *\ Value\ of\ Invoices\ in\ the\ block$$

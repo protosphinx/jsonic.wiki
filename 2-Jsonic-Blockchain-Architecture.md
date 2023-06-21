@@ -4,10 +4,12 @@
 
 ## Overview of Jsonic Components
 
-The Jsonic blockchain architecture is designed to deliver a scalable, efficient, and secure solution for various business applications. Its innovative structure consists of a main-chain and multiple side-chains.
-On the Jsonic platform, businesses assume pseudonymous identity and record their business transactions on-chain within the network. Pseudonymous identity allows companies to make their business activities public without disclosing their real identity. This serves as a mechanism to publicly validate business transactions in a pseudonymous manner. This allows a company to gain benefits in ways similar to public listing on a stock exchange.
+Jsonic is designed to deliver a scalable, efficient, and secure solution for various business applications. Its innovative structure consists of a main-chain and multiple side-chains.
+
+On Jsonic, businesses assume pseudonymous identity and record their business transactions on-chain within the network. Pseudonymous identity allows companies to make their business activities public without disclosing their real identity. This serves as a mechanism to publicly validate business transactions in a pseudonymous manner. This allows a company to gain benefits in ways similar to public listing on a stock exchange.
 
 ### Definitions and Abbreviations
+
 **JVM**: JVM, which stands for Jsonic Virtual Machine, is an active instance of the Jsonic application running on each user device. The JVM acts as a virtual environment where smart contracts are executed, data is processed, and calculations take place.
 
 **Node**: A node refers to an electronic device that is connected to the Jsonic network and runs the JVM. This can include devices such as mobile phones, tablets, computers, or any hardware capable of connecting to the internet and running the JVM.
@@ -34,11 +36,11 @@ IRL: IRL (in real life) is an abbreviation used to explain when a person is spea
 
 ## DAO
 
-DAO is standard for d…. The way Jsonic interprets DAO is - that it treats DAO an on-chain equivalent of a IRL business. A company becomes a DAO by signing up on the network. Individuals are not allowed to become DAO. (#TODO How to verify that a DAO is a company, not individual?) ~~They can get their real identity linked with their pseudonymous identity as DAO, by performing an optional KYC. The real identity of a DAO is kept confidential by Jsonic. A KYC verified DAO can disclose their real identity to some DAOs on the network.~~
+DAO is standard for d…. The way Jsonic interprets DAO is - that it treats DAO an on-chain equivalent of a IRL business. A company becomes a DAO by signing up on the network. Individuals are not allowed to become DAO. (#TODO-revise How to verify that a DAO is a company, not individual?)
 
 The Jsonic network is an on-chain reflection of real world business. A DAO records transactions with other DAOs in the network.
 
-#TODO Can only transact between DAO. Shareholders etc, directors, declare base assets like DAO MOA etc smart contract which is a reflxn of real wrld busines AOA and shareholding agmt can reflect as smart contract between DAO members.
+#TODO Can only transact between DAO. Shareholders etc, directors, declare base assets like DAO MOA etc smart contract which is a reflxn of real wrld business AOA and shareholding agmt can reflect as smart contract between DAO members.
 
 ## Side-chains
 
@@ -82,7 +84,7 @@ In order to facilitate efficient data propagation across the network, Jsonic emp
 
 Jsonic's POT mechanism is inspired by real-world financial auditing practices and is designed to efficiently validate business transactions. The POT mechanism ensures the accuracy and security of these transactions by employing methods such as matching among participating DAOs, monitoring of sequential transaction IDs, and verification of digital signatures.
 
-Let’s consider an example of an invoice sent by DAO1 to DAO2. This transaction is deemed complete if payment is made by DAO2 against the invoice. The system records this transaction on the side-chain of both the DAOs and checks the transaction in accordance with the applicable smart contract (#TODO - Need to confirm). This is classified as a matched transaction where both parties (DAO1 and DAO2) agree to the transaction.
+Let’s consider an example of an invoice sent by DAO1 to DAO2. This transaction is deemed complete if payment is made by DAO2 against the invoice. The system records this transaction on the side-chain of both the DAOs and checks the transaction in accordance with the applicable smart contract (#TODO-Need-to-confirm). This is classified as a matched transaction where both parties (DAO1 and DAO2) agree to the transaction.
 
 Jsonic allows unmatched transactions too, between DAO1 and DAO2. Any unmatched transaction is put on the side-chain of DAO1 too, without it appearing on the side-chain of DAO2. However the Jsonic’s DAO valuation method (explained in section 4.2) won’t consider the unmatched transactions.
 
