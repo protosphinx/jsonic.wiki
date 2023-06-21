@@ -1,4 +1,4 @@
-**J S O N I C   W H I T E - P A P E R**
+###### `J S O N I C   W H I T E - P A P E R` 
 #### A blockchain based system for validation and valuation of business transactions among Decentralized Autonomous Organizations
 
 © @protosphinx  2023-05-17
