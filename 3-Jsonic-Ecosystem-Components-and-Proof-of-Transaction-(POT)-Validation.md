@@ -29,82 +29,74 @@ Transactions under each block of side-chain are converted into a Merkle tree and
 
 Following information is part a side-chain block:
 
-- Block Header:
++ Block Header:
 
-- Slot: The slot number in the side-chain where the block is included. It’s calculated by combining the previous slot number and the number of Heartbeats since the previous block was added.
+  + Slot: The slot number in the side-chain where the block is included. It’s calculated by combining the previous slot number and the number of Heartbeats since the previous block was added.
 
-- Parent Slot: The slot number of the previous block.
+  + Parent Slot: The slot number of the previous block.
 
-- Block Height: The height of the block in the blockchain i.e. the position of the block within the sequence of blocks. Height is 0 for the genesys block, and gets incremented by 1 for each subsequent block.
+  + Block Height: The height of the block in the blockchain i.e. the position of the block within the sequence of blocks. Height is 0 for genesys block, and gets incremented by 1 for each subsequent block.
 
-- State Root Hash: The Merkle root hash of the side-chain state i.e. Balance Sheet, after processing all the transactions in the block.
+  + State Root Hash: The Merkle root hash of the side-chain state i.e. Balance Sheet, after processing all the transactions in the block.
 
-- Transaction Root Hash: The Merkle root hash of the transactions included in the block.
+  + Transaction Root Hash: The Merkle root hash of the transactions included in the block.
 
-- Timestamp: The timestamp that indicates when the block was created.
+  + Timestamp: The timestamp indicating when the block was created.
 
-- Block Hash: The hash of the block header.
+  + Block Hash: The hash of the block header.
 
-- Previous Block Hash: The hash of the previous block's header.
+  + Previous Block Hash: The hash of the previous block's header.
 
-- Transactions:
+  + Block Signature: The cryptographic signature of the block, produced by the block producer DAO who created the block. It helps ensure the authenticity and integrity of the block.
 
-- List of Transactions: The actual transactions included in the block. Each transaction represents an action, operation, or smart contract interactions on-chain.
++ Transactions:
 
-- State:
+  + List of Transactions: The actual transactions included in the block. Each transaction represents an action, operation, or smart contract interactions on-chain.
 
-- Balance Sheet: The balance sheet of the DAO as the time of block creation. The current state of the balance sheet is calculated from the previous balance sheet  after adjusting the balances as per the transactions made side last block.
++ State:
 
-- Signature:
-
-- Block Signature: The cryptographic signature of the block, produced by the block producer DAO who created the block. It helps ensure the authenticity and integrity of the block.
-
+  + Balance Sheet: The balance sheet of the DAO as the time of block creation. The current state of the balance sheet is calculated from the previous balance sheet  after adjusting the balances as per the transactions made side last block.
 
 ## Main-Chain
 
-The main-chain adds a new block at the fixed Solstice interval. 
-
-Solstice interval value is a function of #TODO-update-this
-
-For example, when there are a low number of DAOs, there’d be a low number of transactions logged every second. In such a case of low throughput, the Solstice interval can be a large value such as a fiscal year quarter. However as the number of DAOs increase, so does the number of transactions logged per unit time. Therefore it’s sensible to make the Solstice interval lower and add blocks more often so that the snapshot is captured frequently. This would result in a low number of transactions captured in each snapshot, thus there'd be an extensive history of side-chain states available on the main-chain.
+The main-chain adds a new block at the fixed Solstice interval. Solstice interval value is a function of Heartbeat and Adrenaline. For example, when there are a low number of DAOs, there’d be a low number of transactions logged per heartbeat. In such a case of low throughput, the Solstice interval can be a large value such as a fiscal year quarter. However as the number of DAOs increase, so does the number of transactions logged per heartbeat. Therefore it’s sensible to make the Solstice interval lower and add blocks more often so that the snapshot is captured frequently. This would result in a low number of transactions captured in each snapshot, thus there'd be an extensive history of side-chain states available on the main-chain.
 
 At the time of Solstice, hashes of the latest block from all side-chains are converted into another Merkle tree and the Merkle root is calculated. The root of this new Merkle tree is the combination of all transactions within a Solstice period. This single hash becomes the fingerprint of the states of all side-chains at every Solstice. The hash of this Merkle root is put under the header of the main-chain block that gets added.
 
-Additionally, at Solstice, the transactions recorded by a DAO (let's say D) are converted into a weighted graph where vertices would be the DAO D and all DAOs with whom the DAO transacted since last Solstice. If the DAO transaction with another DAO D1 and the total value of the transactions among them is X1, then the weight of the edge between D and D1 would be X1. The graph is stored on an IPFS and shared among all nodes in the network. Being on an IPFS, the distributed graph can be read by any node in the network and the JVM running at the node can run the DAO valuation method (explained in section 4.2) with the graph. This way any random node can be chosen to run the DAO valuation method and to evaluate the total amount of token to be minted, and the amount of token to be rewarded to each DAO. Information of the newly minted token is stored under the main-chain block to keep history of the token minting.
+Additionally, at Solstice, the transactions recorded by a DAO (let's say D) are converted into a weighted graph where vertices would be the DAO D and all DAOs with whom the DAO transacted since last Solstice. The weight of each transaction is determined with the transaction Relevance Score calculation method (explained in 4.3). If the DAO transaction with another DAO D1 and the total value of the transactions among them is X1, then the weight of the edge between D and D1 would be X1. The graph is stored on an IPFS and shared among all nodes in the network. Being on an IPFS, the distributed graph can be read by any node in the network and the JVM running at the node can run the DAO valuation method (explained in section 4.2) with the graph. This way any random node can be chosen to run the DAO valuation method and to evaluate the total amount of token to be minted, and the amount of token to be rewarded to each DAO. Information of the newly minted token is stored under the main-chain block to keep history of the token minting.
 
 ## Main-chain Block Structure
 
 Following information is part a main-chain block:
 
-- Block Header:
++ Block Header:
 
-- Slot: The slot number in the blockchain where the block is included. It’s calculated by combining the previous slot number and the number of Heartbeats since the previous block was added.
+  + Slot: The slot number in the blockchain where the block is included. It’s calculated by combining the previous slot number and the number of Heartbeats since the previous block was added.
 
-- Parent Slot: The slot number of the previous block.
+  + Parent Slot: The slot number of the previous block.Parent Slot: The slot number of the previous block.
 
-- Block Height: The height of the block in the blockchain i.e. the position of the block within the sequence of blocks. Height is 0 for genesys block, and gets incremented by 1 for each subsequent block.
+  + Block Height: The height of the block in the blockchain i.e. the position of the block within the sequence of blocks. Height is 0 for genesys block, and gets incremented by 1 for each subsequent block.
 
-- Record Root Hash: The Merkle root hash of the records included in the block.
+  + Record Root Hash: The Merkle root hash of the records included in the block.
 
-- Timestamp: The timestamp indicating when the block was created.
+  + Timestamp: The timestamp indicating when the block was created.
 
-- Block Hash: The hash of the block header.
+  + Block Hash: The hash of the block header.
 
-- Previous Block Hash: The hash of the previous block's header.
+  + Previous Block Hash: The hash of the previous block's header.
 
-- Records:
+  + Block Signature: The cryptographic signature of the block, produced by the block producer or validator who created the block. It helps ensure the authenticity and integrity of the block.
 
-- Records: Each record is either the hash of a side-chain’s latest block at the time of block creation, or a result of smart contract interactions.
++ Records:
 
-- Signature:
+  + Records: Each record is either the hash of a side-chain’s latest block at the time of block creation, or a result of smart contract interactions.
 
-- Block Signature: The cryptographic signature of the block, produced by the block producer or validator who created the block. It helps ensure the authenticity and integrity of the block.
 
-- Rewards:
++ Rewards:
 
-- Validator Rewards: The rewards earned by the validators for participating in block production and consensus.
+  + Validator Rewards: The rewards earned by the validators for participating in block production and consensus.
 
-- DAO Rewards: The rewards earned by the DAOs for contributing to the network by logging their business transactions.
+  + DAO Rewards: The rewards earned by the DAOs for contributing to the network by logging their business transactions.
 
 
 ## Jsonic Virtual Machine (JVM)

@@ -1,28 +1,25 @@
 
-
-In the Jsonic ecosystem, each DAO has its native token, which serves as a medium of exchange and a measure of value within its side-chain. The token plays a crucial role in maintaining the network's security, incentivizing transaction validation, and fostering a healthy economic environment among interconnected DAOs.
-
 ## Token Minting
-#TODO-rewrite-this-paragraph. Token minting in the Jsonic ecosystem occurs upon the successful completion of an approved set of transactions between two DAOs. When one DAO sends an invoice to another, and the receiver DAO processes the payment, new token is minted within the side-chain of the invoicing DAO. This token minting process ensures that the creation of new tokens is tied directly to the economic activity within the Jsonic ecosystem, promoting a stable and sustainable token supply.
+Token minting in the Jsonic ecosystem occurs at Solstice upon successful creation of a main-chain block. The amount and value of tokens to mint and assign, is determined with the DAO valuation method (explained in section 4.2) which is similar to the PageRank method in terms of the use of Spectral Graph Theory applied to B2B transactions. This token minting process ensures that the creation of new tokens is tied directly to the economic activity within the Jsonic ecosystem, promoting a stable and sustainable token supply. 
 
 ## DAO Valuation Method
-This is a crucial component of the Jsonic ecosystem. It’s based on the proprietary DAO business ranking method.
+DAO valuation method is based on the proprietary DAO business ranking method. The method analyzes the links created via transactions, among DAOs, and assigns a rank value to each DAO in the network. The rank value assigned to each DAO becomes one of the factors to determine the amount of tokens to issue to the DAO at Solstice, because it makes sense to reward a DAO having higher reputation within the network.
 
-The present approach to determining business ranks of DAOs looks at the structure of inter-connectivity among members in the Jsonic network. The structure of inter-connectivity can be stored on a database in the form of a matrix, where element $[i, j]$, i.e. element in the i<sup>th</sup> row and j<sup>th</sup> column of the matrix, in the matrix indicates the presence of a connection between DAO $j$ and DAO $i$.
+Present approach to determine business ranks of DAOs looks at the structure of interconnectivity amongst members in the Jsonic network. The structure of interconnectivity can be stored on a database in the form of a matrix, where element $[i, j]$, i.e. element in i<sup>th</sup> row and j<sup>th</sup> column of the matrix, in the matrix indicates the presence of a connection between DAO $j$ and DAO $i$.
 
-An example of a connectivity matrix used to describe the inter-connectivity among DAOs in the Jsonic network is as follows. For illustrative purposes, suppose the universe of the Jsonic network consists of only five DAOs namely D1, D2, D3, D4, and D5. Following are the linkages among the DAOs, where a linkage between two DAOs means there’s at least one transaction recorded between the two DAOs.
+An example of a connectivity matrix used to describe the interconnectivity among DAOs in the Jsonic network is as follows. For illustrative purposes, suppose the universe of the Jsonic network consists of only five DAOs namely D1, D2, D3, D4, and D5. Following are the linkages among the DAOs, where a linkage between two DAOs means there’s at least one transaction recorded between the two DAOs.
 
-D1 has a linkage to D2, D3, and D4.
+D1 has a linkage to D2, D3, and D4.  
 
-D2 has a linkage to D1 and D4.
+D2 has a linkage to D1 and D4.  
 
-D3 has a linkage D1, D4, and D5.
+D3 has a linkage D1, D4, and D5.  
 
-D4 has a linkage to D1, D2, D3, and D5.
+D4 has a linkage to D1, D2, D3, and D5.  
 
-D5 has a linkage to D3 and D4.
+D5 has a linkage to D3 and D4.  
 
-In the example, this inter-connectivity is described by the matrix M:
+In the example, this interconnectivity is described by the matrix M:
 
 $$\begin{bmatrix}
     0&1&1&1&0\\
@@ -70,7 +67,7 @@ $$x_i^u = \frac{1}{deg(i)} \sum_{j\epsilon{Nbd}(i)}^{}y_{j}$$
 
 $$x_i^u = \sum_{j=1}^{n}M_{ij}.y_{j}$$
 
-In Vector form this is equivalent to
+In Vector form, this is equivalent to
 
 $$x^u = My \tag*{...(2)}$$
 
@@ -92,9 +89,9 @@ $$(AM+1)y=pd-Ax^k\tag*{...(3.1)}$$
 
 A Gaussian Reduction algorithm can be used to solve 3.1 efficiently. We call the solution S. The solution S is coupled with the actual rank data, i.e. from the profiles where the rank values are known for sure and need not be predicted. The known data about a particular rank vector component can be represented in the form of a vector vk, having N components, one for each DAO.
 
-## Method for evaluating Relevance Score
+## Method for Evaluating Relevance Score
 
-#TODO-revise-text Graph Theoretic Method for Evaluating Relevance Score of a given Transaction with a given DAO by Evaluating Probability of the Transaction to Be Performed by Said DAO
+The following is a Graph Theoretic Method for evaluating relevance score of a given transaction with a given DAO by evaluating probability of the transaction to be performed by said DAO.
 
 The said probability can be influenced by the following factors:
 
@@ -106,6 +103,7 @@ The said probability can be influenced by the following factors:
 
 
 3. The third factor we take into consideration is the nearness of other DAOs to the said DAO in the relationship network. Continuing with the previous example, we can see that DAO-3 should influence DAO-2’s decision of transaction the invoice more if he is an associate of DAO-2 rather than if he was an associate of an associate of DAO-2.
+   
     Said probabilities are calculated by accessing the invoice database D, which consists of lists of invoices transacted by each DAO of the relationship network and which is stored in the merchant's device’s memory.
 
 
