@@ -24,7 +24,7 @@ Transactions under each block of side-chain are converted into a Merkle tree and
 
 ### Side-chain block structure
 
-![3.4 Side Chain Block Structure Diagram]](https://raw.githubusercontent.com/protosphinx/jsonic/main/assets/whitepaper/diagram-side-chain-block-structure.png)
+![3.4 Side Chain Block Structure Diagram](https://raw.githubusercontent.com/protosphinx/jsonic/main/assets/whitepaper/diagram-side-chain-block-structure.png)
 
 Following information is part a side-chain block:
 
