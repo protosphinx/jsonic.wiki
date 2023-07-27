@@ -1,9 +1,6 @@
 
-![jsonic-ecosystem-components-and-proof-of-transaction-(pot)-validation](https://github.com/protosphinx/jsonic/assets/1670383/90b04d55-99d8-400d-8a9b-1a4385314d56)
-
-
+![3.0 Jsonic Ecosystem Components and Proof of Transaction (POT) Validation Diagram](https://raw.githubusercontent.com/protosphinx/jsonic/main/assets/whitepaper/diagram-jsonic-ecosystem.png)
 [Source](https://excalidraw.com/#json=0c9SNBdkk_IOVykNjQL0U,c73LPoR0m8RcsaFOzZS65w)
-
 
 The diagram illustrates the Jsonic ecosystem, featuring various components. At the center of the diagram is the Jsonic Virtual Machine (JVM), also known as the Jsonic Network. This network comprises three DAOs: D1, D2, and D3. Each DAO is associated with a corresponding side-chain, which is responsible for recording transactions and maintaining the balance sheet specific to that DAO. Alongside the side-chains, there is a main-chain that periodically captures snapshots of the balance sheets from all three side-chains.
 
@@ -25,39 +22,39 @@ Side-chains are owned by DAOs and each DAO has its own side-chain. A DAO logs it
 
 Transactions under each block of side-chain are converted into a Merkle tree and the Merkle root is kept on-chain under the block header. The balance sheet of the DAO is also maintained on each block. The balance sheet for the current block is calculated by making adjustments in the previous block’s balances, based on the transactions in the current block. The balance sheet’s state is also hashed and the hash is kept on-chain under block header.
 
-### Side-chain Block Structure
+### Side-chain block structure
 
-![diagram-side-chain-block-structure](https://github.com/protosphinx/jsonic/assets/1670383/6b0da46c-ddbf-448e-a1e8-301fc53e6ffa)
+![3.4 Side Chain Block Structure Diagram]](https://raw.githubusercontent.com/protosphinx/jsonic/main/assets/whitepaper/diagram-side-chain-block-structure.png)
 
 Following information is part a side-chain block:
 
-* **Block Header**
+- **Block Header**
 
-  * Slot: The slot number in the side-chain where the block is included. It’s calculated by combining the previous slot number and the number of Heartbeats since the previous block was added.
+  - Slot: The slot number in the side-chain where the block is included. It’s calculated by combining the previous slot number and the number of Heartbeats since the previous block was added.
 
-  * Parent Slot: The slot number of the previous block.
+  - Parent Slot: The slot number of the previous block.
 
-  * Block Height: The height of the block in the blockchain i.e. the position of the block within the sequence of blocks. Height is 0 for genesys block, and gets incremented by 1 for each subsequent block.
+  - Block Height: The height of the block in the blockchain i.e. the position of the block within the sequence of blocks. Height is 0 for genesys block, and gets incremented by 1 for each subsequent block.
 
-  * State Root Hash: The Merkle root hash of the side-chain state i.e. Balance Sheet, after processing all the transactions in the block.
+  - State Root Hash: The Merkle root hash of the side-chain state i.e. Balance Sheet, after processing all the transactions in the block.
 
-  * Transaction Root Hash: The Merkle root hash of the transactions included in the block.
+  - Transaction Root Hash: The Merkle root hash of the transactions included in the block.
 
-  * Timestamp: The timestamp indicating when the block was created.
+  - Timestamp: The timestamp indicating when the block was created.
 
-  * Block Hash: The hash of the block header.
+  - Block Hash: The hash of the block header.
 
-  * Previous Block Hash: The hash of the previous block's header.
+  - Previous Block Hash: The hash of the previous block's header.
 
-  * Block Signature: The cryptographic signature of the block, produced by the block producer DAO who created the block. It helps ensure the authenticity and integrity of the block.
+  - Block Signature: The cryptographic signature of the block, produced by the block producer DAO who created the block. It helps ensure the authenticity and integrity of the block.
 
-* **Transactions**
+- **Transactions**
 
-  * List of Transactions: The actual transactions included in the block. Each transaction represents an action, operation, or smart contract interactions on-chain.
+  - List of Transactions: The actual transactions included in the block. Each transaction represents an action, operation, or smart contract interactions on-chain.
 
-* **State**
+- **State**
 
-  * Balance Sheet: The balance sheet of the DAO as the time of block creation. The current state of the balance sheet is calculated from the previous balance sheet  after adjusting the balances as per the transactions made side last block.
+  - Balance Sheet: The balance sheet of the DAO as the time of block creation. The current state of the balance sheet is calculated from the previous balance sheet  after adjusting the balances as per the transactions made side last block.
 
 ## Main-Chain
 
@@ -71,35 +68,33 @@ Additionally, at Solstice, the transactions recorded by a DAO (let's say D) are 
 
 Following information is part a main-chain block:
 
-* **Block Header**
+- **Block Header**
 
-  * Slot: The slot number in the blockchain where the block is included. It’s calculated by combining the previous slot number and the number of Heartbeats since the previous block was added.
+  - Slot: The slot number in the blockchain where the block is included. It’s calculated by combining the previous slot number and the number of Heartbeats since the previous block was added.
 
-  * Parent Slot: The slot number of the previous block.
+  - Parent Slot: The slot number of the previous block.
 
-  * Block Height: The height of the block in the blockchain i.e. the position of the block within the sequence of blocks. Height is 0 for genesys block, and gets incremented by 1 for each subsequent block.
+  - Block Height: The height of the block in the blockchain i.e. the position of the block within the sequence of blocks. Height is 0 for genesys block, and gets incremented by 1 for each subsequent block.
 
-  * Record Root Hash: The Merkle root hash of the records included in the block.
+  - Record Root Hash: The Merkle root hash of the records included in the block.
 
-  * Timestamp: The timestamp indicating when the block was created.
+  - Timestamp: The timestamp indicating when the block was created.
 
-  * Block Hash: The hash of the block header.
+  - Block Hash: The hash of the block header.
 
-  * Previous Block Hash: The hash of the previous block's header.
+  - Previous Block Hash: The hash of the previous block's header.
 
-  * Block Signature: The cryptographic signature of the block, produced by the block producer or validator who created the block. It helps ensure the authenticity and integrity of the block.
+  - Block Signature: The cryptographic signature of the block, produced by the block producer or validator who created the block. It helps ensure the authenticity and integrity of the block.
 
-* **Records**
+- **Records**
 
-  * Records: Each record is either the hash of a side-chain’s latest block at the time of block creation, or a result of smart contract interactions.
+  - Records: Each record is either the hash of a side-chain’s latest block at the time of block creation, or a result of smart contract interactions.
 
-* **Rewards**
+- **Rewards**
 
-  * Validator Rewards: The rewards earned by the validators for participating in block production and consensus.
+  - Validator Rewards: The rewards earned by the validators for participating in block production and consensus.
 
-  * DAO Rewards: The rewards earned by the DAOs for contributing to the network by logging their business transactions.
-
-
+  - DAO Rewards: The rewards earned by the DAOs for contributing to the network by logging their business transactions.
 
 ## Jsonic Virtual Machine (JVM)
 

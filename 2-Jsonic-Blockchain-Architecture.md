@@ -2,36 +2,34 @@
 
 Jsonic is designed to deliver a scalable, efficient, and secure solution for various business applications. Its innovative structure consists of a main-chain and multiple side-chains. On Jsonic, businesses assume pseudonymous identity and record their business transactions on-chain within the network. Pseudonymous identity allows companies to make their business activities public without disclosing their real identity. This serves as a mechanism to publicly validate business transactions in a pseudonymous manner. This allows a company to gain benefits in ways similar to public listing on a stock exchange.
 
-
-![jsonic-blockchain-architecture-overview-of-jsonic-components](https://github.com/protosphinx/jsonic/assets/133899485/a7f057b2-c3f0-430a-af95-f0f75a247802)  
+![2.1 Overview of Jsonic Components Diagram](https://raw.githubusercontent.com/protosphinx/jsonic/main/assets/whitepaper/diagram-overview-jasonic-components.png)
 [Source](https://excalidraw.com/#json=psPlO7X-BKZgDidcP7wDN,ILRgG96IxHfiuFEtBrzuKg)
-
 
 ## Definitions and Abbreviations
 
- + **IRL**: IRL (in real life) is an abbreviation used to explain when a person is speaking about something real and outside the digital world of communication, gaming or virtual reality.
+ - **IRL**: IRL (in real life) is an abbreviation used to explain when a person is speaking about something real and outside the digital world of communication, gaming or virtual reality.
 
- + **JVM**: JVM, which stands for Jsonic Virtual Machine, is an active instance of the Jsonic application running on each user device. The JVM acts as a virtual environment where smart contracts are executed, data is processed, and calculations take place.
+ - **JVM**: JVM, which stands for Jsonic Virtual Machine, is an active instance of the Jsonic application running on each user device. The JVM acts as a virtual environment where smart contracts are executed, data is processed, and calculations take place.
 
- + **Node**: A node refers to an electronic device that is connected to the Jsonic network and runs the JVM. This can include devices such as mobile phones, tablets, computers, or any hardware capable of connecting to the internet and running the JVM.
+ - **Node**: A node refers to an electronic device that is connected to the Jsonic network and runs the JVM. This can include devices such as mobile phones, tablets, computers, or any hardware capable of connecting to the internet and running the JVM.
 
- + **DAO**: DAO, short for Decentralized Autonomous Organization, represents a business entity within the Jsonic network. A DAO consists of a group of nodes that serve the business and maintain its on-chain data.
+ - **DAO**: DAO, short for Decentralized Autonomous Organization, represents a business entity within the Jsonic network. A DAO consists of a group of nodes that serve the business and maintain its on-chain data.
 
- + **User**: A user is an individual who is a member of the Jsonic network. To be a user, one must be a member of at least one DAO, although it is possible to be part of multiple DAOs.
+ - **User**: A user is an individual who is a member of the Jsonic network. To be a user, one must be a member of at least one DAO, although it is possible to be part of multiple DAOs.
 
- + **Transaction**: A transaction refers to a business transaction among one or more DAOs involving one of the supported transaction types, which currently include invoices and payments.
+ - **Transaction**: A transaction refers to a business transaction among one or more DAOs involving one of the supported transaction types, which currently include invoices and payments.
 
- + **Heartbeat**: A fixed time interval at which each JVM instance, i.e. each node, confirms its liveness to the network.
+ - **Heartbeat**: A fixed time interval at which each JVM instance, i.e. each node, confirms its liveness to the network.
 
- + **Solstice**: Solstice serves as an analogy to the end of an IRL financial year. A Solstice occurs at a Solstice interval that is an integer multiple of the Heartbeat. Solstice is the point in time when a block is added to the main-chain.
+ - **Solstice**: Solstice serves as an analogy to the end of an IRL financial year. A Solstice occurs at a Solstice interval that is an integer multiple of the Heartbeat. Solstice is the point in time when a block is added to the main-chain.
 
- + **Materiality**: Materiality represents a percentage of the total value of existing transactions on a side-chain. When a set of new transactions exceeds this Materiality threshold in terms of value, a block is added to the side-chain.
+ - **Materiality**: Materiality represents a percentage of the total value of existing transactions on a side-chain. When a set of new transactions exceeds this Materiality threshold in terms of value, a block is added to the side-chain.
 
- + **POT**: The Proof of Transaction, in short POT, mechanism checks whether a transaction recorded on-chain by a DAO is well-formed and complete.
+ - **POT**: The Proof of Transaction, in short POT, mechanism checks whether a transaction recorded on-chain by a DAO is well-formed and complete.
 
- + **Adrenaline**: Adrenaline serves as a measure of the speed of the heartbeat. With a higher number of participants, there is an increase in incoming transactions per Heartbeat. Consequently, a larger volume of transactions necessitates a dose of Adrenaline (an increment in value), leading to a reduction in the value of the Heartbeat interval. This adjustment ensures that the number of transactions processed per Heartbeat remains consistent.
+ - **Adrenaline**: Adrenaline serves as a measure of the speed of the heartbeat. With a higher number of participants, there is an increase in incoming transactions per Heartbeat. Consequently, a larger volume of transactions necessitates a dose of Adrenaline (an increment in value), leading to a reduction in the value of the Heartbeat interval. This adjustment ensures that the number of transactions processed per Heartbeat remains consistent.
 
- + **Anxiety**: Anxiety represents the proportion of invalid or incomplete transactions recorded by the DAOs on their chains. The Anxiety value lies within the open interval (0,1), where a lower value indicates a healthier state of the ecosystem. For instance, if DAO1 logs a transaction with DAO2, but DAO2 does not recognize the transaction, it contributes to an increase in improper transactions within a Heartbeat, subsequently raising the Anxiety level. Looking at it differently, a high Anxiety value is an indicator of low relevance transactions into the system.
+ - **Anxiety**: Anxiety represents the proportion of invalid or incomplete transactions recorded by the DAOs on their chains. The Anxiety value lies within the open interval (0,1), where a lower value indicates a healthier state of the ecosystem. For instance, if DAO1 logs a transaction with DAO2, but DAO2 does not recognize the transaction, it contributes to an increase in improper transactions within a Heartbeat, subsequently raising the Anxiety level. Looking at it differently, a high Anxiety value is an indicator of low relevance transactions into the system.
 
 ## DAO
 

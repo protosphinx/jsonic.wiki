@@ -89,7 +89,7 @@ $$(AM+1)y=pd-Ax^k\tag*{...(3.1)}$$
 
 A Gaussian Reduction algorithm can be used to solve 3.1 efficiently. We call the solution S. The solution S is coupled with the actual rank data, i.e. from the profiles where the rank values are known for sure and need not be predicted. The known data about a particular rank vector component can be represented in the form of a vector vk, having N components, one for each DAO.
 
-## Method for Evaluating Relevance Score
+## Method for evaluating Relevance Score
 
 The following is a Graph Theoretic Method for evaluating relevance score of a given transaction with a given DAO by evaluating probability of the transaction to be performed by said DAO.
 
@@ -101,14 +101,11 @@ The said probability can be influenced by the following factors:
 
     For example, DAO-1 has transacted on invoice-1 earlier, and there are about 100 DAOs who have transacted invoice-1 followed by invoice-2, but invoice-1 is the only invoice they have transacted that is common with the invoices that DAO-1 has transacted. If one considers only the first factor, the probability of DAO-1 transaction on invoice-2 would increase. But since the 100 DAOs are not correlated to DAO-1 in that they do not have a large number of transacted invoices in common, their influence on the said probability should decrease. Therefore we take into consideration a factor of correlation between two DAOs. For example, if DAO-2 and DAO-3 have a lot of invoices they have transacted in common; DAO-3 will influence DAO-2’s probability of transition from a previously transacted invoice to the current one more than other DAOs.
 
-
 3. The third factor we take into consideration is the nearness of other DAOs to the said DAO in the relationship network. Continuing with the previous example, we can see that DAO-3 should influence DAO-2’s decision of transaction the invoice more if he is an associate of DAO-2 rather than if he was an associate of an associate of DAO-2.
    
     Said probabilities are calculated by accessing the invoice database D, which consists of lists of invoices transacted by each DAO of the relationship network and which is stored in the merchant's device’s memory.
 
-
     Step 1. From the Invoice database which corresponds to the invoice interaction history data 134 shown in Figure 1, find the invoice that DAO X transacted last and call this invoice B.
-
 
     Step 2.1. Prepare a list of DAOs who transacted on invoice $A$ and call it $L_A$.
 
@@ -124,7 +121,6 @@ Compute:
 $$S_x=\frac{1}{\lambda}\left[\sum^2_{k=0}\frac{1}{\lambda+k}*n_{\lambda+k}\right]$$
 
 Here $S_x$ is a metric denoting the strength of the linkage between $x$ and $X$.
-
 
 Step 3. From the Invoice-database calculate
 
