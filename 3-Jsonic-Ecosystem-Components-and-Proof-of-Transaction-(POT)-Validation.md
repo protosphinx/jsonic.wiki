@@ -25,7 +25,7 @@ Side-chains are owned by DAOs and each DAO has its own side-chain. A DAO logs it
 
 Transactions under each block of side-chain are converted into a Merkle tree and the Merkle root is kept on-chain under the block header. The balance sheet of the DAO is also maintained on each block. The balance sheet for the current block is calculated by making adjustments in the previous block’s balances, based on the transactions in the current block. The balance sheet’s state is also hashed and the hash is kept on-chain under block header.
 
-## Side-chain Block Structure
+### Side-chain Block Structure
 
 ![diagram-side-chain-block-structure](https://github.com/protosphinx/jsonic/assets/1670383/6b0da46c-ddbf-448e-a1e8-301fc53e6ffa)
 
@@ -59,7 +59,7 @@ Following information is part a side-chain block:
 
   * Balance Sheet: The balance sheet of the DAO as the time of block creation. The current state of the balance sheet is calculated from the previous balance sheet  after adjusting the balances as per the transactions made side last block.
 
-### 3.5 Main-Chain
+## Main-Chain
 
 The main-chain adds a new block at the fixed Solstice interval. Solstice interval value is a function of Heartbeat and Adrenaline. For example, when there are a low number of DAOs, there’d be a low number of transactions logged per heartbeat. In such a case of low throughput, the Solstice interval can be a large value such as a fiscal year quarter. However as the number of DAOs increase, so does the number of transactions logged per heartbeat. Therefore it’s sensible to make the Solstice interval lower and add blocks more often so that the snapshot is captured frequently. This would result in a low number of transactions captured in each snapshot, thus there'd be an extensive history of side-chain states available on the main-chain.
 
@@ -67,7 +67,7 @@ At the time of Solstice, hashes of the latest block from all side-chains are con
 
 Additionally, at Solstice, the transactions recorded by a DAO (let's say D) are converted into a weighted graph where vertices would be the DAO D and all DAOs with whom the DAO transacted since last Solstice. The weight of each transaction is determined with the transaction Relevance Score calculation method (explained in 4.3). If the DAO transaction with another DAO D1 and the total value of the transactions among them is X1, then the weight of the edge between D and D1 would be X1. The graph is stored on an IPFS and shared among all nodes in the network. Being on an IPFS, the distributed graph can be read by any node in the network and the JVM running at the node can run the DAO valuation method (explained in section 4.2) with the graph. This way any random node can be chosen to run the DAO valuation method and to evaluate the total amount of token to be minted, and the amount of token to be rewarded to each DAO. Information of the newly minted token is stored under the main-chain block to keep history of the token minting.
 
-### 3.6 Main-chain block structure
+### Main-chain block structure
 
 Following information is part a main-chain block:
 
