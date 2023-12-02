@@ -16,7 +16,6 @@
 </p>
 
 <br />
-
 <div align="center">
   <br>
   <!-- Discourse -->
