@@ -35,21 +35,6 @@
   </a>
 </div>
 
-<div align="center">
-  <h3>
-    <a href="https://discord.gg/IndiaTech">
-      Community
-    </a>
-    <span> | </span>
-    <a href="https://jsonic.org">
-      Website
-    </a>
-    <span> | </span>
-    <a href="https://jsonic.org/">
-      Contribute
-    </a>
-  </h3>
-</div>
 
 <br/>
 
