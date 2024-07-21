@@ -10,7 +10,7 @@
 
 <p align="center">
  <strong>
-   Fully Decentralised B2B L1 Protocol. 
+   Fully Decentralised Manufacturing and Inventory Protocol. 
 
  </strong>
 </p>
